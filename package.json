@@ -6,6 +6,17 @@
   "description": "Desktop environment in the browser!",
   "homepage": "https://puter.com",
   "type": "module",
+  "lif": {
+    "webapp": "./lif/main.js",
+    "type": "mjs",
+    "web_exports": {
+      "./lib/*": "./src/gui/src/lib/*",
+      "./css/*": "./src/gui/src/css/*",
+      "./icons/*": "./src/gui/src/icons/*",
+      "./fonts/*": "./src/gui/src/fonts/*",
+      "./favicon.ico": "./src/gui/src/favicon.ico"
+    }
+  },
   "directories": {
     "lib": "lib"
   },

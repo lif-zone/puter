@@ -41,9 +41,12 @@ window.active_item_container = null;
 window.mouseX = 0;
 window.mouseY = 0;
 
+// A browser-only profile can share its origin with unrelated web apps.
+const localUser = window.gui_params?.localFiles?.user;
+
 // get all logged-in users
 try {
-    window.logged_in_users = JSON.parse(localStorage.getItem('logged_in_users'));
+    window.logged_in_users = localUser ? [] : JSON.parse(localStorage.getItem('logged_in_users'));
 } catch (e) {
     window.logged_in_users = [];
 }
@@ -55,15 +58,15 @@ if ( window.logged_in_users === null )
 // this session's user. Only the current key is read: a token under the
 // retired key can't authenticate anything, so its holder starts signed out
 // (and the key itself is cleared on the next token write or sign-out).
-window.auth_token = localStorage.getItem('auth_token_v2');
+window.auth_token = localUser ? null : localStorage.getItem('auth_token_v2');
 try {
-    window.user = JSON.parse(localStorage.getItem('user'));
+    window.user = localUser ?? JSON.parse(localStorage.getItem('user'));
 } catch (e) {
     window.user = null;
 }
 
 // in case this is the first time user is visiting multi-user feature
-if ( window.logged_in_users.length === 0 && window.user !== null ) {
+if ( !localUser && window.logged_in_users.length === 0 && window.user !== null ) {
     let tuser = window.user;
     tuser.auth_token = window.auth_token;
     window.logged_in_users.push(tuser);
@@ -73,8 +76,8 @@ if ( window.logged_in_users.length === 0 && window.user !== null ) {
 window.last_window_zindex = 1;
 
 // first visit tracker
-window.first_visit_ever = localStorage.getItem('has_visited_before') === null ? true : false;
-localStorage.setItem('has_visited_before', true);
+window.first_visit_ever = !localUser && localStorage.getItem('has_visited_before') === null;
+if ( !localUser ) localStorage.setItem('has_visited_before', true);
 
 // system paths
 if ( window.user !== undefined && window.user !== null ) {
@@ -97,7 +100,7 @@ window.shared_path = 'puter://shared';
 
 // user preferences, persisted across sessions, cached in localStorage
 try {
-    window.user_preferences = JSON.parse(localStorage.getItem('user_preferences'));
+    window.user_preferences = localUser ? null : JSON.parse(localStorage.getItem('user_preferences'));
 } catch (e) {
     window.user_preferences = null;
 }

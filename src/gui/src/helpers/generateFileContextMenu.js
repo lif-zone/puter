@@ -101,7 +101,7 @@ const generate_file_context_menu = async function (options) {
     // -------------------------------------------
     // Open With
     // -------------------------------------------
-    if ( !is_trashed && !is_trash && (options.associated_app_name === null || options.associated_app_name === undefined) ) {
+    if ( !window.gui_params?.localFiles && !is_trashed && !is_trash && (options.associated_app_name === null || options.associated_app_name === undefined) ) {
         const openWithItems = await generateOpenWithItems(el_item, fsentry, options.suggested_apps, {
             inNewTab: !! options.openWithInNewTab,
         });

@@ -283,7 +283,7 @@ async function UIDashboard (options) {
     // This runs inside the function (not at module level) to ensure window.gui_origin
     // and window.auth_token are already set.
     // =========================================================================
-    window.socket = io(`${window.gui_origin}/`, {
+    window.socket = options.socket ?? io(`${window.gui_origin}/`, {
         auth: {
             auth_token: window.auth_token,
             acks: notificationSocketAcks(),
@@ -356,7 +356,7 @@ async function UIDashboard (options) {
     // The title the unread count is prefixed onto, and what app windows
     // restore when they close; captured before either can change it.
     window.dashboard_base_title ??= document.title;
-    const notifications = UIDashboardNotifications({ $el_window, socket: window.socket });
+    const notifications = options.notifications === false ? null : UIDashboardNotifications({ $el_window, socket: window.socket });
 
     // Trash status updates
     window.socket.on('trash.is_empty', async (msg) => {
@@ -562,7 +562,7 @@ async function UIDashboard (options) {
         if ( ! isKnownTabId(route.tab) ) return;
         const tab = route.tab;
         const filePath = route.path;
-        notifications.close({ restoreFocus: false });
+        notifications?.close({ restoreFocus: false });
         // What was open over the tab being left goes with it, as on a
         // sidebar click: the phone drawer, a menu, Files' Share and
         // Properties, which act on its rows (their changes are already saved),
@@ -625,7 +625,7 @@ async function UIDashboard (options) {
         e.preventDefault();
         const $this = $(this);
         const section = $this.attr('data-section');
-        notifications.close({ restoreFocus: false });
+        notifications?.close({ restoreFocus: false });
 
         // Update active sidebar item
         setActiveSidebarItem($this);

@@ -37,6 +37,21 @@ Puter provides everything you need to build and publish web apps and games. From
 
 ## Getting Started
 
+### Run the LIF version
+
+Open [Puter on LIF](https://lif.net/?webapp=github:lif-zone/puter) or run the following from the root of this fork and open [localhost:3000](http://localhost:3000).
+
+```sh
+npx lif-serve
+```
+
+LIF loads Puter's Apps and Files dashboard directly from source. No Puter backend or GUI build is required. Try saving a note with **Text Editor**, then open **Files → Documents** and reload the page. You can also upload files, preview media, download files and restore deleted items from Trash.
+
+The local profile stores files and preferences in IndexedDB. Each origin has separate storage, so localhost and lif.net have different files. Other apps on the same origin can access that storage. Use a dedicated origin for private files and download backups before clearing site data.
+
+**Import URL** saves a public HTTP or HTTPS file in Documents using LIFnet. The relay can read the URL and contents. Avoid private links. Cloud accounts, synchronization, sharing, hosting, AI services and the full Puter SDK are unavailable in this version.
+
+Run the local storage tests with `node lif/storage.test.js`. With the repository’s development dependencies and Playwright Chromium installed, leave `npx lif-serve` running and run `npx playwright test lif/dashboard.spec.js` in a second terminal to check the save and reload flow.
 
 ### 💻 Local Development
 

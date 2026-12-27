@@ -226,7 +226,7 @@ const TabFiles = {
         // comes into view. fetch rather than puter.fs.read() so leaving the
         // folder can cancel the download.
         this.missingThumbnails?.reset();
-        this.missingThumbnails = createMissingThumbnailFiller({
+        this.missingThumbnails = window.gui_params?.localFiles ? null : createMissingThumbnailFiller({
             download: (uid, signal, byteCount) => fetch(`${window.api_origin}/read?${new URLSearchParams({
                 file: uid,
                 ...(byteCount ? { byte_count: byteCount } : {}),
@@ -4336,7 +4336,8 @@ const TabFiles = {
         // (open_item only says why), so it gets no tab to flash open and shut.
         const target = row.getAttribute('data-shortcut_to_path') || row.getAttribute('data-path') || '';
         const inTrash = target.startsWith(`${window.trash_path}/`);
-        const newTab = isDir || inTrash ? null : window.open('', '_blank');
+        const localFiles = window.gui_params?.localFiles;
+        const newTab = isDir || inTrash || localFiles ? null : window.open('', '_blank');
         // Not for ever: the rename settles in rename_file's last step, which
         // a failure after the rename itself (refreshing websites) never reaches.
         if ( row._pendingRename ) await Promise.race([row._pendingRename, new Promise(resolve => setTimeout(resolve, 5000))]);
@@ -4344,6 +4345,8 @@ const TabFiles = {
             const folderPath = row.getAttribute('data-path');
             this.pushNavHistory(folderPath);
             this.renderDirectory(folderPath);
+        } else if ( localFiles ) {
+            if ( !inTrash ) await localFiles.open(row.getAttribute('data-shortcut_to_path') || row.getAttribute('data-path'));
         } else {
             open_item({ item: row, ...(newTab ? { newTab } : {}) });
         }
@@ -5166,13 +5169,13 @@ const TabFiles = {
                     $container: _this.$el_window,
                 });
             },
-            onPublishWebsite: ({ name, path: item_path }) => {
+            onPublishWebsite: window.gui_params?.localFiles ? null : ({ name, path: item_path }) => {
                 openPublishWebsiteDialog({ name, path: item_path, $container: _this.$el_window });
             },
-            onPublishWorker: ({ name, path: item_path }) => {
+            onPublishWorker: window.gui_params?.localFiles ? null : ({ name, path: item_path }) => {
                 openPublishWorkerDialog({ name, path: item_path, $container: _this.$el_window });
             },
-            onShare: ({ name, path: item_path }) => {
+            onShare: window.gui_params?.localFiles ? null : ({ name, path: item_path }) => {
                 // Dashboard uses a responsive modal instead of the desktop UIWindow.
                 UIShareModal({
                     name,
@@ -5515,7 +5518,7 @@ const TabFiles = {
 
             items.push('-');
 
-            if ( ! isTrashedPath ) {
+            if ( ! isTrashedPath && !window.gui_params?.localFiles ) {
                 items.push({
                     html: i18n('publish_as_website'),
                     // The right sharing takes, as on the folder's own menu: the

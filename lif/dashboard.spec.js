@@ -1,0 +1,19 @@
+import { expect, test } from '@playwright/test';
+
+test('a document saved in the LIF dashboard survives a reload', async ({ page }) => {
+    test.setTimeout(120000);
+    const errors = [];
+    page.on('pageerror', err => errors.push(err.message));
+    await page.goto(process.env.LIF_URL || 'http://localhost:3000/');
+    await page.locator('.myapps-tile[data-app-name="editor"]').click();
+    await page.locator('.local-tools input').fill('Example.txt');
+    await page.locator('.local-viewer textarea').fill('Saved with Puter on LIF');
+    await page.locator('.local-tools button').click();
+    await expect(page.locator('.local-tools [role="status"]')).toHaveText('Saved');
+    await page.reload();
+    await page.locator('.myapps-tile[data-app-name="files"]').click();
+    await page.locator('.files-tab [data-folder="Documents"]').click();
+    await page.locator('.files-tab .row[data-path="/local/Documents/Example.txt"]').dblclick();
+    await expect(page.locator('.local-viewer textarea')).toHaveValue('Saved with Puter on LIF');
+    expect(errors).toEqual([]);
+});

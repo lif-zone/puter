@@ -1,0 +1,16 @@
+.dashboard-user-options { padding: 16px; font-size: 13px; line-height: 1.5; }
+.dashboard-user-options a { color: inherit; text-decoration: underline; }
+.dashboard-sidebar.collapsed .dashboard-user-options,
+.files-tab .share-btn { display: none !important; }
+.local-viewer { display: flex; flex-direction: column; width: 100%; height: 100%; }
+.local-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px; }
+.local-tools input { flex: 1; min-width: 0; padding: 6px; }
+.local-viewer textarea {
+    flex: 1; min-height: 0; width: 100%; box-sizing: border-box;
+    padding: 16px; resize: none; font: 15px/1.5 monospace;
+}
+.local-viewer img, .local-viewer video, .local-viewer audio { width: 100%; height: 100%; object-fit: contain; }
+.files-tab [data-folder="Shared"] { display: none; }
+.local-viewer p { padding: 8px 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.local-viewer input, .local-viewer textarea { user-select: text; }
+.local-tools [role="status"] { overflow-wrap: anywhere; }

@@ -19,13 +19,6 @@
 
 import UIWindow from './UIWindow.js';
 import UIWindowCardVerificationRequired from './UIWindowCardVerificationRequired.js';
-import { get_country_list } from '../helpers/countryCodes.js';
-import {
-    format_phone_as_you_type,
-    inspect_phone,
-    phone_example_for,
-    detect_country_from_input,
-} from '../helpers/phone.js';
 
 // SMS phone verification dialog. Two steps in one window:
 //   1. Enter a phone number → POST /send-confirm-phone (Prelude sends an SMS).
@@ -84,7 +77,10 @@ const SEND_REASON_MESSAGES = {
 // Seconds the "Re-send code" link stays disabled after a send.
 const RESEND_COOLDOWN_SECONDS = 30;
 
-function UIWindowPhoneVerificationRequired(options) {
+async function UIWindowPhoneVerificationRequired(options) {
+    const { get_country_list } = await import('../helpers/countryCodes.js');
+    const { format_phone_as_you_type, inspect_phone, phone_example_for, detect_country_from_input } =
+        await import('../helpers/phone.js');
     return new Promise(async (resolve) => {
         options = options ?? {};
         options.window_options = options.window_options ?? {};
