@@ -47,6 +47,14 @@ npx lif-serve
 
 LIF loads Puter's Apps and Files dashboard directly from source. No Puter backend or GUI build is required. Try saving a note with **Text Editor**, then open **Files → Documents** and reload the page. You can also upload files, preview media, download files and restore deleted items from Trash.
 
+The dashboard loads the [app catalog](https://github.com/lif-zone/puter-apps) from GitHub. To use local checkouts of all three projects, run the command below from `~/puter` and open [the local dashboard](http://localhost:3000/?apps=local). This uses the updated kernel even before its next npm release.
+
+```sh
+node ~/lif-kernel/web/serve.js --map /puter-apps "$HOME/puter-apps"
+```
+
+Each app opens in a new tab and uses its own KV prefix and folder under `/local/AppData`. The catalog includes experimental apps. Features that need cloud services may be unavailable.
+
 The local profile stores files and preferences in IndexedDB. Each origin has separate storage, so localhost and lif.net have different files. Other apps on the same origin can access that storage. Use a dedicated origin for private files and download backups before clearing site data.
 
 **Import URL** saves a public HTTP or HTTPS file in Documents using LIFnet. The relay can read the URL and contents. Avoid private links. Cloud accounts, synchronization, sharing, hosting, AI services and the full Puter SDK are unavailable in this version.

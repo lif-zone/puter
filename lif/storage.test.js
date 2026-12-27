@@ -100,3 +100,12 @@ test('local preferences are independent of file changes', async () => {
     await kv.del('prefs.hidden');
     assert.equal(await kv.get('prefs.hidden'), null);
 });
+
+test('KV append preserves earlier entries and rejects incompatible values', async () => {
+    const { kv } = fixture();
+    assert.deepEqual(await kv.add('heads', [{ id: 'a' }]), [{ id: 'a' }]);
+    assert.deepEqual(await kv.add('heads', [{ id: 'b' }]), [{ id: 'a' }, { id: 'b' }]);
+    await kv.set('prefs', 'dark');
+    await assert.rejects(kv.add('prefs', ['x']), { code: 'invalid_type' });
+    assert.equal(await kv.get('prefs'), 'dark');
+});

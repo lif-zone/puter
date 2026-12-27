@@ -136,7 +136,7 @@ async function fetchPublic (input, options = {}) {
     return lif_fetch(url.href, options);
 }
 
-export function setup () {
+export function setup (catalog) {
     window.gui_params.localFiles.open = openFile;
     puter.net = { fetch: fetchPublic };
     window.suggest_apps_for_fsentry = async options => {
@@ -162,6 +162,10 @@ export function setup () {
         { name: 'files', title: i18n('files'), icon: icons['folder.svg'], launch: () => { location.hash = 'files'; } },
         { name: 'editor', title: i18n('local_editor'), icon: icons['file-text.svg'], launch: () => openFile() },
         { name: 'import', title: i18n('local_import'), icon: icons['world.svg'], launch: importUrl },
+        ...Array.from(catalog?.apps ?? [], ([name, title]) => ({
+            name, title, icon: catalog.appRoot(name) + 'icon-128.png',
+            launch: () => window.open(catalog.appLink(name), '_blank', 'noopener'),
+        })),
         { name: 'os', title: 'daedalOS', icon: icons['folder-desktop.svg'] },
         { name: 'meet', title: 'Meet', icon: icons['file-video.svg'] },
         { name: 'inscription', title: i18n('local_domain'), icon: icons['file-image.svg'] },

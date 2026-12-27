@@ -197,6 +197,14 @@ export function localServices (transaction) {
             return true;
         }),
         del: key => transaction('kv', true, map => map.delete(keyOf(key))),
+        // Cap Table uses atomic appends to determine which concurrent save won.
+        add: (key, items) => transaction('kv', true, map => {
+            const previous = map.get(key) ?? [];
+            if ( !Array.isArray(previous) || !Array.isArray(items) ) throw error('invalid_type', key);
+            const next = previous.concat(items);
+            map.set(key, next);
+            return next;
+        }),
         incr: (key, by = 1) => transaction('kv', true, map => {
             const value = (map.get(key) ?? 0) + by;
             map.set(key, value);

@@ -17,3 +17,15 @@ test('a document saved in the LIF dashboard survives a reload', async ({ page })
     await expect(page.locator('.local-viewer textarea')).toHaveValue('Saved with Puter on LIF');
     expect(errors).toEqual([]);
 });
+
+test('the dashboard launches Contacts with persistent app storage', async ({ page, context }) => {
+    test.setTimeout(120000);
+    await page.goto(process.env.LIF_URL || 'http://localhost:3000/?apps=local');
+    const opened = context.waitForEvent('page');
+    await page.locator('.myapps-tile[data-app-name="contacts"]').click();
+    const contacts = await opened;
+    await expect(contacts.locator('#app')).toContainText('Smart add', { timeout: 60000 });
+    await contacts.evaluate(() => window.contacts.populateSampleData());
+    await contacts.reload();
+    await expect(contacts.locator('#app')).toContainText('Amelia Chen', { timeout: 30000 });
+});
