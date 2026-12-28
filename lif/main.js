@@ -34,7 +34,8 @@ function route () {
 }
 
 async function boot () {
-    const app = location.hostname.split('.')[0].split('--')[1] || params.get('app');
+    const app = globalThis.$lif?.boot?.pkg?.lif?.args?.app
+        || location.hostname.split('.')[0].split('--')[1] || params.get('app');
     if ( app ) {
         const { launch } = await import(appSource + 'launch.js');
         return launch(app, { localServices, openStorage });
