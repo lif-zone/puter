@@ -3,6 +3,7 @@ import { home, localServices, openStorage } from './storage.js';
 import { installI18n } from '../src/gui/src/i18n/i18nCore.js';
 import en from '../src/gui/src/i18n/translations/en.js';
 
+const lifUtil = globalThis.$lif && await import('lif-kernel/util');
 const params = new URLSearchParams(location.search);
 const localApps = location.hostname === 'localhost' && params.get('apps') === 'local';
 const appSource = localApps ? '/.lif/local/puter-apps//lif/' : '/.lif/git/github.com/lif-zone/puter-apps/lif/';
@@ -35,7 +36,7 @@ function route () {
 
 async function boot () {
     const app = globalThis.$lif?.boot?.pkg?.lif?.args?.app
-        || location.hostname.split('.')[0].split('--')[1] || params.get('app');
+        || lifUtil?.lif_url_parse().args[0] || params.get('app');
     if ( app ) {
         const { launch } = await import(appSource + 'launch.js');
         return launch(app, { localServices, openStorage });
@@ -89,7 +90,7 @@ async function boot () {
     const catalog = await import(appSource + 'catalog.js').catch(err => {
         console.warn('Puter Apps unavailable', err);
     });
-    setup(catalog);
+    setup(catalog, lifUtil);
     await dashboard({ socket, notifications: false });
 }
 

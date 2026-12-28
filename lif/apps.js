@@ -1,7 +1,6 @@
 import { createAppBrowser } from '../src/gui/src/UI/Dashboard/AppBrowser.js';
 import UIWindow from '../src/gui/src/UI/UIWindow.js';
 import mime from '../src/gui/src/lib/mime.js';
-import { lif_url_tr } from 'lif-kernel/util';
 import { home } from './storage.js';
 
 const documents = home + '/Documents';
@@ -136,7 +135,7 @@ async function fetchPublic (input, options = {}) {
     return lif_fetch(url.href, options);
 }
 
-export function setup (catalog) {
+export function setup (catalog, lifUtil) {
     window.gui_params.localFiles.open = openFile;
     puter.net = { fetch: fetchPublic };
     window.suggest_apps_for_fsentry = async options => {
@@ -178,8 +177,8 @@ export function setup (catalog) {
                 const app = apps.find(item => item.name === appName);
                 if ( !app ) return;
                 if ( app.launch ) return app.launch();
-                const base = location.hostname === 'localhost' ? 'https://start.pub.site' : location.href;
-                window.open(lif_url_tr('https://' + app.name + '.lif', base), '_blank', 'noopener');
+                const url = lifUtil ? lifUtil.lif_url_parse(app.name) : `https://${app.name}.lif.net/`;
+                window.open(url, '_blank', 'noopener');
             },
         });
         tabs.splice(0, tabs.length, browser, tabs.find(tab => tab.id === 'files'));
