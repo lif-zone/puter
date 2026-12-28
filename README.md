@@ -39,7 +39,7 @@ Puter provides everything you need to build and publish web apps and games. From
 
 ### Run the LIF version
 
-Open [Puter on LIF](https://lif.net/?webapp=github:lif-zone/puter) or run the following from the root of this fork and open [localhost:3000](http://localhost:3000).
+Open [Puter on LIF](https://puter.pub.site/) or run the following from the root of this fork and open [localhost:3000](http://localhost:3000).
 
 ```sh
 npx lif-serve
@@ -53,7 +53,9 @@ The dashboard loads the [app catalog](https://github.com/lif-zone/puter-apps) fr
 node ~/lif-kernel/web/serve.js --map /puter-apps "$HOME/puter-apps"
 ```
 
-Each app opens in a new tab and uses its own KV prefix and folder under `/local/AppData`. The catalog includes experimental apps. Features that need cloud services may be unavailable.
+For any LIF name registered to this dashboard, `NAME--APP` opens an app on its own origin. For example, the [Puter dashboard](https://puter.pub.site/) opens [PDF](https://puter--pdf.pub.site/) and [Spreadsheet](https://puter--spreadsheet.pub.site/) through the same registration. Local checkouts use `?app=`.
+
+Each origin has its own IndexedDB. To access data saved with an older link, open that same link, for example [PDF on the desktop origin](https://puter.pub.site/?app=pdf). The catalog includes experimental apps. Features that need cloud services may be unavailable.
 
 The local profile stores files and preferences in IndexedDB. Each origin has separate storage, so localhost and lif.net have different files. Other apps on the same origin can access that storage. Use a dedicated origin for private files and download backups before clearing site data.
 

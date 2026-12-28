@@ -24,6 +24,12 @@ test('the dashboard launches Contacts with persistent app storage', async ({ pag
     const opened = context.waitForEvent('page');
     await page.locator('.myapps-tile[data-app-name="contacts"]').click();
     const contacts = await opened;
+    const { hostname } = new URL(page.url());
+    const [name, ...suffix] = hostname.split('.');
+    if ( suffix.length && !hostname.endsWith('localhost') && !/^\d+$/.test(suffix.at(-1)) ) {
+        const host = [name + '--contacts', ...suffix].join('.');
+        await expect(contacts).toHaveURL(url => url.hostname === host && !url.searchParams.has('app'));
+    }
     await expect(contacts.locator('#app')).toContainText('Smart add', { timeout: 60000 });
     await contacts.evaluate(() => window.contacts.populateSampleData());
     await contacts.reload();

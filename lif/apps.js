@@ -164,7 +164,7 @@ export function setup (catalog) {
         { name: 'import', title: i18n('local_import'), icon: icons['world.svg'], launch: importUrl },
         ...Array.from(catalog?.apps ?? [], ([name, title]) => ({
             name, title, icon: catalog.appRoot(name) + 'icon-128.png',
-            launch: () => window.open(catalog.appLink(name), '_blank', 'noopener'),
+            launch: () => window.open(catalog.appLink(name, import.meta.url), '_blank', 'noopener'),
         })),
         { name: 'os', title: 'daedalOS', icon: icons['folder-desktop.svg'] },
         { name: 'meet', title: 'Meet', icon: icons['file-video.svg'] },
